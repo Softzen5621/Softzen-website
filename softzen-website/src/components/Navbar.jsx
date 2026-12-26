@@ -1,14 +1,49 @@
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, ArrowUpRight, Blocks, X, BriefcaseBusiness, Globe2, Bot, GraduationCap, Users, BookOpen, ChartNoAxesCombined, ShieldCheck, Workflow, Truck, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
 import "../styles/navbar.css";
 import logo from "../assets/softzen-removebg-preview.png";
+import { products } from "../data/products";
+
+const productMarks = {
+  "softzen-one": BriefcaseBusiness,
+  "softzen-atlas": Globe2,
+  "softzen-quantum": Bot,
+  "softzen-orbit": GraduationCap,
+  "softzen-pulse": Users,
+  "softzen-nexus": BookOpen,
+  "softzen-vertex": ChartNoAxesCombined,
+  "softzen-sentinel": ShieldCheck,
+  "softzen-forge": Workflow,
+  "softzen-vector": Truck
+};
 
 function Navbar() {
 
+const location = useLocation();
+const isNexusRoute = location.pathname.includes("nexus");
+const activeProduct = isNexusRoute ? undefined : products.find((item) =>
+  location.pathname.includes(item.slug) ||
+  location.pathname === `/${item.short.toLowerCase()}/featured`
+);
 const [menuOpen, setMenuOpen] = useState(false);
+const [productsOpen, setProductsOpen] = useState(false);
 const [showSalesModal, setShowSalesModal] = useState(false);
 const [showSuccess, setShowSuccess] = useState(false);
 const [loading, setLoading] = useState(false);
+
+useEffect(() => {
+  setMenuOpen(false);
+  setProductsOpen(false);
+}, [location.pathname]);
+
+const openDemoModal = () => {
+  setFormData((current) => ({
+    ...current,
+    product: activeProduct?.name || (isNexusRoute ? "SOFTZEN NEXUS™" : current.product)
+  }));
+  setShowSalesModal(true);
+};
 
 const [formData, setFormData] = useState({
 fullName: "",
@@ -72,7 +107,7 @@ setLoading(false);
 };
 
 return (
-<> <nav className="navbar">
+<> <nav className={`navbar ${isNexusRoute ? "navbar-nexus" : ""} ${activeProduct ? `navbar-product navbar-product-${activeProduct.short.toLowerCase()}` : ""}`}>
 
  
     <div className="logo-section">
@@ -88,8 +123,8 @@ return (
         <img src={logo} alt="Softzen" />
 
         <div>
-          <h2>Softzen</h2>
-          <span>AI • ERP • Cloud • Analytics</span>
+          <h2>{isNexusRoute ? "Softzen Nexus" : activeProduct ? `Softzen ${activeProduct.short}` : "Softzen"}</h2>
+          <span>{isNexusRoute ? "LEARNING CLOUD • BY SOFTZEN" : activeProduct ? activeProduct.title.toUpperCase() : "AI • ERP • Cloud • Analytics"}</span>
         </div>
 
       </Link>
@@ -106,25 +141,37 @@ return (
 
       <li>
         <a
-          href="/#products"
+          href={isNexusRoute ? "#nx-platform" : "/#products"}
           onClick={() => setMenuOpen(false)}
         >
-          Product Ecosystem
+          {isNexusRoute ? "Platform" : "Product Ecosystem"}
+        </a>
+      </li>
+
+      <li className="product-menu-item">
+        <button
+          className={`product-launcher ${productsOpen ? "is-open" : ""}`}
+          type="button"
+          aria-expanded={productsOpen}
+          onClick={() => setProductsOpen(!productsOpen)}
+        >
+          <span className="product-launcher-mark"><Blocks size={16}/></span>
+          <span>Products</span><ChevronDown className="product-launcher-chevron" size={15}/>
+        </button>
+      </li>
+
+      <li>
+        <a
+          href={isNexusRoute ? "#nx-audience" : "/#industries"}
+          onClick={() => setMenuOpen(false)}
+        >
+          {isNexusRoute ? "Who It’s For" : "Industries"}
         </a>
       </li>
 
       <li>
         <a
-          href="/#industries"
-          onClick={() => setMenuOpen(false)}
-        >
-          Industries
-        </a>
-      </li>
-
-      <li>
-        <a
-          href="#company"
+          href="/#company"
           onClick={() => setMenuOpen(false)}
         >
           Company
@@ -153,7 +200,7 @@ return (
         <button
           className="nav-sales-btn"
           onClick={() => {
-            setShowSalesModal(true);
+            openDemoModal();
             setMenuOpen(false);
           }}
         >
@@ -165,7 +212,7 @@ return (
 
     <button
       className="demo-btn"
-      onClick={() => setShowSalesModal(true)}
+      onClick={openDemoModal}
     >
       Request Demo
     </button>
@@ -179,10 +226,39 @@ return (
 
   </nav>
 
+  {productsOpen && (
+    <div className="product-picker-backdrop" onClick={() => setProductsOpen(false)}>
+      <section className="product-picker" aria-label="Softzen product directory" onClick={(e) => e.stopPropagation()}>
+        <div className="product-picker-intro">
+          <span className="product-picker-overline"><Blocks size={14}/> THE SOFTZEN ECOSYSTEM</span>
+          <h3>Technology for every<br/><em>next move.</em></h3>
+          <p>Explore connected platforms built to help organisations teach, operate, automate and grow.</p>
+          <a href="/#products" onClick={() => setProductsOpen(false)}>View the full ecosystem <ArrowUpRight size={15}/></a>
+        </div>
+        <div className="product-picker-content">
+          <div className="product-picker-heading">
+            <div><b>Explore products</b><small>Choose a platform to discover its capabilities.</small></div>
+            <button type="button" aria-label="Close product menu" onClick={() => setProductsOpen(false)}><X size={17}/></button>
+          </div>
+          <div className="product-picker-grid">
+            {products.map((product, index) => (
+              <Link key={product.slug} to={product.slug === "softzen-nexus" ? "/softzen-nexus" : `/${product.short.toLowerCase()}/featured`} className="product-picker-card" onClick={() => { setProductsOpen(false); setMenuOpen(false); }}>
+                <span className={`product-picker-symbol symbol-${index}`}><span className="product-picker-symbol-halo"/>{(() => { const Mark = productMarks[product.slug] || Sparkles; return <Mark size={19} strokeWidth={2.15}/>; })()}</span>
+                <span className="product-picker-copy"><b>{product.name}</b><small>{product.title}</small></span>
+                <ArrowUpRight className="product-picker-arrow" size={15}/>
+              </Link>
+            ))}
+          </div>
+          <div className="product-picker-footer"><span>Not sure where to start?</span><a href="mailto:sales@softzentechnology.com" onClick={() => setProductsOpen(false)}>Talk to our team <ArrowUpRight size={13}/></a></div>
+        </div>
+      </section>
+    </div>
+  )}
+
   {showSalesModal && (
 
     <div
-      className="sales-modal-overlay"
+      className={`sales-modal-overlay ${activeProduct ? `sales-modal-${activeProduct.short.toLowerCase()}` : isNexusRoute ? "sales-modal-nexus" : ""}`}
       onClick={() => setShowSalesModal(false)}
     >
 
@@ -200,11 +276,14 @@ return (
           ✕
         </button>
 
-        <h2>Talk To Sales</h2>
+        <h2>{activeProduct ? `Explore ${activeProduct.short}` : isNexusRoute ? "Explore Softzen Nexus" : "Talk To Sales"}</h2>
 
         <p className="sales-subtitle">
-          Schedule a consultation with our
-          enterprise solutions team.
+          {activeProduct
+            ? `Request a personalised ${activeProduct.short} demonstration with our team.`
+            : isNexusRoute
+              ? "See how Softzen Nexus can power your learning business."
+              : "Schedule a consultation with our enterprise solutions team."}
         </p>
 
         <input
@@ -284,33 +363,11 @@ return (
             Interested Product
           </option>
 
-          <option value="ERP Platform">
-            ERP Platform
-          </option>
+          {products.map((product) => (
+            <option key={product.slug} value={product.name}>{product.name} — {product.title}</option>
+          ))}
 
-          <option value="CRM">
-            CRM
-          </option>
-
-          <option value="HRMS">
-            HRMS
-          </option>
-
-          <option value="Education ERP">
-            Education ERP
-          </option>
-
-          <option value="Analytics">
-            Analytics
-          </option>
-
-          <option value="AI Platform">
-            AI Platform
-          </option>
-
-          <option value="Custom Development">
-            Custom Development
-          </option>
+          <option value="Custom Development">Custom Development</option>
 
         </select>
 

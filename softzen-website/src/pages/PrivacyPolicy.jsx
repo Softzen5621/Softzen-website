@@ -43,7 +43,7 @@ function PrivacyPolicy() {
 
               <div>
                 <small>Contact</small>
-                <strong>Compliance@softzentechnology.com</strong>
+                <strong>compliance@softzentechnology.com</strong>
               </div>
 
             </div>
@@ -194,7 +194,7 @@ function PrivacyPolicy() {
 
               <strong>
 
-                Compliance@softzentechnology.com
+                compliance@softzentechnology.com
 
               </strong>
 

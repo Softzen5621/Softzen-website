@@ -117,7 +117,7 @@ function Security() {
 
               <strong>
 
-                Compliance@softzentechnology.com
+                compliance@softzentechnology.com
 
               </strong>
 

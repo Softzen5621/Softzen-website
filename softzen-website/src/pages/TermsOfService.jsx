@@ -915,7 +915,7 @@ function TermsOfService() {
                   in mitigating the impact of such breach to the extent within Softzen's
                   reasonable control. Customers must promptly notify Softzen of any
                   suspected security incidents related to the Services at
-                  security@softzen.in.
+                  compliance@softzentechnology.com.
                 </p>
               </div>
 
@@ -1125,7 +1125,7 @@ function TermsOfService() {
                   written notice to Softzen at least thirty (30) days before the end of
                   the then-current subscription term. Cancellation requests must be
                   submitted in writing to the Customer's dedicated account manager or to
-                  support@softzen.in, and must include the Customer's account name,
+                  support@softzentechnology.com, and must include the Customer's account name,
                   subscription details and the requested cancellation effective date.
                 </p>
                 <p>
@@ -1761,16 +1761,24 @@ function TermsOfService() {
                   <h3>Softzen Technology</h3>
                   <p>Legal &amp; Compliance Department</p>
                   <p>
-                    Email:{" "}
-                    <a href="mailto:Complaince@softzentechnology.com">Complaince@softzentechnology.com</a>
+                    Compliance:{" "}
+                    <a href="mailto:compliance@softzentechnology.com">compliance@softzentechnology.com</a>
                   </p>
                   <p>
-                    Support:{" "}
-                    <a href="mailto:Enquiry@softzentechnology.com">Enquiry@softzentechnology.com</a>
+                    Legal Escalations:{" "}
+                    <a href="mailto:legal@softzentechnology.com">legal@softzentechnology.com</a>
+                  </p>
+                  <p>
+                    Customer Support:{" "}
+                    <a href="mailto:support@softzentechnology.com">support@softzentechnology.com</a>
+                  </p>
+                  <p>
+                    General Enquiries:{" "}
+                    <a href="mailto:enquiry@softzentechnology.com">enquiry@softzentechnology.com</a>
                   </p>
                   <p>
                     Security:{" "}
-                    <a href="mailto:Complaince@softzentechnology.com">Complaince@softzentechnology.com</a>
+                    <a href="mailto:compliance@softzentechnology.com">compliance@softzentechnology.com</a>
                   </p>
                   <p>Website: <a href="https://softzentechnology.com">www.softzentechnology.com</a></p>
                   <p>Jurisdiction: India</p>

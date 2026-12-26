@@ -278,3 +278,52 @@
     font-size:36px;
   }
 }
+
+/* Dedicated Softzen Nexus footer — vibrant signature, enterprise structure */
+.footer-nexus{
+ position:relative!important;overflow:hidden!important;
+ padding:0 max(5.5%,calc((100% - 1280px)/2)) 34px!important;
+ background:linear-gradient(125deg,#101c3b 0%,#1b2250 42%,#25205b 72%,#103c55 100%)!important;
+ border-top:0!important;
+}
+.footer-nexus:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:20px 20px}
+.footer-nexus:after{content:"";position:absolute;right:-180px;top:-250px;width:600px;height:600px;border-radius:50%;background:conic-gradient(#286df0,#7953e8,#08a9b8,#ef765f,#286df0);filter:blur(120px);opacity:.24;pointer-events:none}
+.footer-nexus .footer-nexus-ribbon{
+ position:relative;z-index:2;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+ padding:24px 0 22px;margin-bottom:56px;border-bottom:1px solid #ffffff20;
+}
+.footer-nexus-ribbon span{font-size:11px;letter-spacing:.19em;font-weight:900;color:#a9c4ff}
+.footer-nexus-ribbon b{font-size:21px;letter-spacing:-.035em;color:#fff}
+.footer-nexus-ribbon small{margin-left:auto;color:#c0cce1;font-size:12px}
+.footer-nexus .footer-top{grid-template-columns:1.35fr 1fr 1fr 1fr!important;gap:48px!important}
+.footer-nexus .footer-brand h2{font-size:30px!important;letter-spacing:-.04em!important;background:linear-gradient(100deg,#fff 5%,#a9b9ff 50%,#6be0d5 100%);background-clip:text;color:transparent!important}
+.footer-nexus .footer-brand p{max-width:340px;color:#c0cce1!important;font-size:13px!important;line-height:1.85!important}
+.footer-nexus .footer-email{background:#ffffff0d!important;border:1px solid #ffffff25!important;color:#e6efff!important;border-radius:11px!important}
+.footer-nexus .footer-column h3{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:#fff!important;margin-bottom:20px!important}
+.footer-nexus .footer-column a{color:#b7c5dc!important;font-size:12px!important;margin-bottom:12px!important}
+.footer-nexus .footer-column a:hover{color:#7be0d5!important;transform:translateX(4px)}
+.footer-nexus .footer-btn{background:linear-gradient(100deg,#286df0,#7953e8 55%,#08a9b8)!important;border-radius:10px!important;box-shadow:0 9px 25px #286df03b!important}
+.footer-nexus .footer-social-icons a{background:#ffffff0d!important;border:1px solid #ffffff20!important;color:#dce8fb!important;border-radius:12px!important}
+.footer-nexus .footer-social-icons a:hover{background:linear-gradient(135deg,#286df0,#7953e8)!important;border-color:#ffffff50!important;color:#fff!important}
+.footer-nexus .footer-bottom{border-top:1px solid #ffffff20!important;margin-top:58px!important;padding-top:24px!important}
+.footer-nexus .footer-bottom p,.footer-nexus .footer-bottom-links a{color:#9eafca!important;font-size:11px!important}
+.footer-nexus .footer-bottom-links a:hover{color:#79ded4!important}
+@media(max-width:1100px){.footer-nexus .footer-top{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:650px){.footer-nexus{padding:0 22px 28px!important}.footer-nexus-ribbon{gap:10px!important;margin-bottom:36px!important}.footer-nexus-ribbon small{margin-left:0;width:100%}.footer-nexus .footer-top{grid-template-columns:1fr!important;gap:32px!important}.footer-nexus .footer-bottom{margin-top:36px!important}}
+
+
+/* Product-specific footer signatures, matching each product's own page */
+.footer[class*="footer-product-"]{--fp:#2563eb;--fs:#06b6d4;background:linear-gradient(125deg,color-mix(in srgb,var(--fp) 30%,#101b34),#111d39 55%,color-mix(in srgb,var(--fs) 25%,#101b34))!important}
+.footer[class*="footer-product-"] .footer-glow{background:var(--fp)!important;opacity:.16!important}
+.footer[class*="footer-product-"] .footer-brand h2{background:linear-gradient(100deg,#fff 10%,var(--fs) 100%);background-clip:text;color:transparent!important}
+.footer[class*="footer-product-"] .footer-column a:hover,.footer[class*="footer-product-"] .footer-bottom-links a:hover{color:var(--fs)!important}
+.footer[class*="footer-product-"] .footer-btn{background:linear-gradient(100deg,var(--fp),var(--fs))!important}
+.footer-product-one{--fp:#2563eb!important;--fs:#06b6d4!important}
+.footer-product-atlas{--fp:#7c3aed!important;--fs:#c026d3!important}
+.footer-product-quantum{--fp:#059669!important;--fs:#84cc16!important}
+.footer-product-orbit{--fp:#ea580c!important;--fs:#f59e0b!important}
+.footer-product-pulse{--fp:#db2777!important;--fs:#fb7185!important}
+.footer-product-vertex{--fp:#4f46e5!important;--fs:#06b6d4!important}
+.footer-product-sentinel{--fp:#dc2626!important;--fs:#f97316!important}
+.footer-product-forge{--fp:#15803d!important;--fs:#65a30d!important}
+.footer-product-vector{--fp:#475569!important;--fs:#0ea5e9!important}

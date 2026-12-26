@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import "../styles/footer.css";
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa";
-function Footer() {
+import { products } from "../data/products";
+function Footer({ variant = "default" }) {
   return (
-    <footer className="footer">
+    <footer className={`footer ${variant ? "footer-" + variant : ""}`}>
+      {variant === "nexus" && <div className="footer-nexus-ribbon"><span>SOFTZEN NEXUS</span><b>Teach. Create. Grow.</b><small>Your learning business, beautifully connected.</small></div>}
 
       <div className="footer-glow"></div>
 
@@ -14,18 +16,17 @@ function Footer() {
         <div className="footer-brand">
 
           <h2>
-            SOFTZEN
+            {variant === "nexus" ? "SOFTZEN NEXUS" : "SOFTZEN"}
           </h2>
 
           <p>
-            Building Enterprise Software For The Future.
-            Softzen delivers ERP, AI, CRM, HRMS,
-            Analytics, Cyber Security and Industry
-            Solutions for organizations worldwide.
+            {variant === "nexus"
+              ? "A connected learning platform for educators, creators, coaches and institutions. Build your brand, deliver learning and grow your education business with Softzen Nexus."
+              : "Building Enterprise Software For The Future. Softzen delivers ERP, AI, CRM, HRMS, Analytics, Cyber Security and Industry Solutions for organizations worldwide."}
           </p>
-          <a href="mailto:Enquiry@softzentechnology.com">
+          <a href="mailto:enquiry@softzentechnology.com">
           <div className="footer-email">
-            ✉ Enquiry@softzentechnology.com
+            ✉ enquiry@softzentechnology.com
           </div></a>
           <div className="footer-social">
 
@@ -62,16 +63,11 @@ function Footer() {
 
           <h3>Products</h3>
 
-          <a href="#contact">SOFTZEN ONE™</a>
-          <a href="#contact">SOFTZEN ATLAS™</a>
-          <a href="#contact">SOFTZEN QUANTUM™</a>
-          <a href="#contact">SOFTZEN NEXUS™</a>
-          <a href="#contact">SOFTZEN PULSE™</a>
-          <a href="#contact">SOFTZEN ORBIT™</a>
-          <a href="#contact">SOFTZEN VERTEX™</a>
-          <a href="#contact">SOFTZEN SENTINEL™</a>
-          <a href="#contact">SOFTZEN FORGE™</a>
-          <a href="#contact">SOFTZEN VECTOR™</a>
+          {products.map((product) => (
+            <Link key={product.slug} to={product.slug === "softzen-nexus" ? "/softzen-nexus" : `/${product.short.toLowerCase()}/featured`}>
+              {product.name}
+            </Link>
+          ))}
 
         </div>
 
@@ -98,9 +94,13 @@ function Footer() {
 
           <h3>Contact</h3>
 
-          <a href="mailto:Enquiry@softzentechnology.com">
-            Enquiry@softzentechnology.com
-          </a>
+          <a href="mailto:enquiry@softzentechnology.com">General Enquiries</a>
+          <a href="mailto:sales@softzentechnology.com">Sales &amp; Product Demos</a>
+          <a href="mailto:support@softzentechnology.com">Customer Support</a>
+          <a href="mailto:careers@softzentechnology.com">Careers</a>
+          <a href="mailto:compliance@softzentechnology.com">Compliance</a>
+          <a href="mailto:labs@softzentechnology.com">Labs &amp; Innovation</a>
+          <a href="mailto:legal@softzentechnology.com">Legal Escalations</a>
 
          <a
   href="#contact"

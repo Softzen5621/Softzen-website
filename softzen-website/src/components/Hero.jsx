@@ -17,9 +17,9 @@ function Hero() {
     },
     {
       name: "NEXUS™",
-      category: "CRM",
-      price: "$1,499/mo",
-      feature: "Sales • Customer Success"
+      category: "Learning Cloud",
+      price: "Flexible plans",
+      feature: "Courses • Learners • Learning Apps"
     },
     {
       name: "PULSE™",

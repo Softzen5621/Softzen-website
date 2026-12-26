@@ -297,7 +297,7 @@ const matchesSearch =
               </div>
 
               <a
-                href={`mailto:Career@softzentechnology.com?subject=Application - ${job.title}`}
+                href={`mailto:careers@softzentechnology.com?subject=Application - ${job.title}`}
                 className="apply-btn"
               >
                 Apply Now
@@ -337,10 +337,10 @@ const matchesSearch =
           </p>
 
           <a
-            href="mailto:Careers@softzentechnology.com"
+            href="mailto:careers@softzentechnology.com"
             className="career-cta-btn"
           >
-            Careers@softzentechnology.com
+            careers@softzentechnology.com
           </a>
 
         </div>

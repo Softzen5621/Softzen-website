@@ -1,4 +1,5 @@
 import "../styles/ecosystem.css";
+import { Link } from "react-router-dom";
 
 function ProductEcosystem() {
 
@@ -7,6 +8,7 @@ const products = [
 
 {
   name: "SOFTZEN ONE™",
+  href: "/one/featured",
   title: "Digital Business Operating System",
   price: "Starting at $999/month",
   badge: "FLAGSHIP PLATFORM",
@@ -17,6 +19,7 @@ const products = [
 
 {
   name: "SOFTZEN ATLAS™",
+  href: "/atlas/featured",
   title: "Enterprise Resource Platform",
   price: "Starting at $2,499/month",
   badge: "ENTERPRISE READY",
@@ -26,6 +29,7 @@ const products = [
 
 {
   name: "SOFTZEN QUANTUM™",
+  href: "/quantum/featured",
   title: "Enterprise AI Platform",
   price: "Starting at $1,999/month",
   badge: "AI POWERED",
@@ -35,6 +39,7 @@ const products = [
 
 {
   name: "SOFTZEN ORBIT™",
+  href: "/orbit/featured",
   title: "Education Operating System",
   price: "Starting at $499/month",
   badge: "EDTECH",
@@ -44,6 +49,7 @@ const products = [
 
 {
   name: "SOFTZEN PULSE™",
+  href: "/pulse/featured",
   title: "Human Capital Suite",
   price: "Starting at $799/month",
   badge: "HRMS",
@@ -53,15 +59,17 @@ const products = [
 
 {
   name: "SOFTZEN NEXUS™",
-  title: "Customer Relationship Platform",
-  price: "Starting at $899/month",
-  badge: "CRM",
-  desc: "Sales pipelines, customer engagement and service operations.",
-  tags: ["CRM", "Sales", "Support", "Marketing"]
+  title: "Learning Management Cloud",
+  price: "Flexible plans for learning organizations",
+  badge: "LEARNING CLOUD",
+  desc: "A connected learning platform for schools, coaching institutes and education businesses — bringing courses, learners, content, assessments and operations together.",
+  tags: ["LMS", "Live & Recorded Learning", "Assessments", "Learner Apps"],
+  href: "/softzen-nexus"
 },
 
 {
   name: "SOFTZEN VERTEX™",
+  href: "/vertex/featured",
   title: "Business Intelligence Platform",
   price: "Starting at $1,299/month",
   badge: "ANALYTICS",
@@ -71,6 +79,7 @@ const products = [
 
 {
   name: "SOFTZEN SENTINEL™",
+  href: "/sentinel/featured",
   title: "Cyber Security Platform",
   price: "Contact Sales",
   badge: "SECURITY",
@@ -80,6 +89,7 @@ const products = [
 
 {
   name: "SOFTZEN FORGE™",
+  href: "/forge/featured",
   title: "Application Development Platform",
   price: "Contact Sales",
   badge: "LOW CODE",
@@ -89,6 +99,7 @@ const products = [
 
 {
   name: "SOFTZEN VECTOR™",
+  href: "/vector/featured",
   title: "Supply Chain Platform",
   price: "Contact Sales",
   badge: "LOGISTICS",
@@ -164,10 +175,9 @@ return ( <section id="products" className="ecosystem">
           ))}
 
         </div>
-<a href="#contact">
-       <button  className="product-btn">
-  View Platform →
-</button></a>
+<Link to={product.href} className="product-btn">
+  Explore Platform →
+</Link>
 
       </div>
 
